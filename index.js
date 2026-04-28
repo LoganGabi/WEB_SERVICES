@@ -1,14 +1,26 @@
 const express = require('express');
+
 const app = express();
 
-app.use(express.json());
-
+// Rota principal
 app.get('/', (req, res) => {
-  res.json({ mensagem: 'API funcionando' });
+  res.json({
+    mensagem: 'API funcionando 🚀',
+    aula: 1
+  });
 });
 
-app.listen(3000, () => {
-  console.log('Servidor rodando na porta 3000');
+// Outra rota simples
+app.get('/sobre', (req, res) => {
+  res.json({
+    descricao: 'Primeira API com Node.js e Express',
+    objetivo: 'Introdução a Web Services'
+  });
 });
-// npm init -y
-// npm install express
+
+// Subindo servidor
+const PORT = 3000;
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
